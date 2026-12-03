@@ -1,13 +1,22 @@
-export const formatDate = (day: number, month: number, year: number): string => {
+export const formatDate = (day: number, month: number, year: number, urlDate?: boolean, urlMonthYear?: boolean): string => {
     const dd = String(day).padStart(2, '0');
     const mm = String(month).padStart(2, '0');
     const yyyy = String(year);
+
+    if (urlDate) {
+        return `${dd}-${mm}-${yyyy}`;
+    }
+
+    if (urlMonthYear) {
+        return `${mm}-${yyyy}`;
+    }
+
     return `${dd}.${mm}.${yyyy}`;
 };
 
-export const getTodayDate = (): string => {
+export const getTodayDate = (urlDate?: boolean, urlMonthYear?: boolean): string => {
     const now = new Date();
-    return formatDate(now.getDate(), now.getMonth() + 1, now.getFullYear());
+    return formatDate(now.getDate(), now.getMonth() + 1, now.getFullYear(), urlDate, urlMonthYear);
 };
 
 export const shiftDateByDays = (dateStr: string, offsetDays: number): string => {
