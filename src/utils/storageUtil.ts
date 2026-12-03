@@ -1,5 +1,5 @@
-import type { ToDoElement, ToDoList } from "../types/todo";
-import { TODOS_STORAGE_KEY, LISTS_STORAGE_KEY } from '../constants/storageConstants';
+import type { AppSettings, ToDoElement, ToDoList } from "../types/todoTypes";
+import { TODOS_STORAGE_KEY, LISTS_STORAGE_KEY, SETTINGS_STORAGE_KEY, DEFAULT_SETTINGS } from '../constants/storageConstants';
 
 function readFromStorage<T>(key: string, fallback: T): T {
     const item = localStorage.getItem(key);
@@ -41,4 +41,16 @@ export function loadLists(): ToDoList[] {
 
 export function saveLists(lists: ToDoList[]): void {
     writeToStorage<ToDoList[]>(LISTS_STORAGE_KEY, lists);
+}
+
+export function loadSettings(): AppSettings {
+    const data = readFromStorage<Partial<AppSettings>>(SETTINGS_STORAGE_KEY, DEFAULT_SETTINGS);
+    return {
+        theme: data.theme === 'dark' ? 'dark' : 'light',
+        language: data.language === 'en' ? 'en' : 'bg',
+    };
+}
+
+export function saveSettings(settings: AppSettings): void {
+    writeToStorage<AppSettings>(SETTINGS_STORAGE_KEY, settings);
 }

@@ -5,7 +5,7 @@ type BaseToDoElement = {
     checked: boolean;
     backgroundColor?: string;
     textColor?: string;
-    categoryIds: string[];
+    listIds: string[];
     deleted: boolean;
 }
 
@@ -33,9 +33,11 @@ export type ToDoList = {
     deleted: boolean;
 }
 
-export type ViewMode =
-    | { type: 'day'; date: string }
-    | { type: 'calendar'; month: number; year: number }
-    | { type: 'general' }
-    | { type: 'category'; categoryId: string }
-    | { type: 'trash' };
+export type Language = 'bg' | 'en';
+
+export type Theme = 'light' | 'dark';
+
+export interface AppSettings {
+    theme: Theme;
+    language: Language;
+}
