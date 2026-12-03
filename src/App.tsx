@@ -1,12 +1,15 @@
-import './App.css'
+import { Router } from './Router';
+import Sidebar from './components/Sidebar';
 
-function App() {
-
+export function App() {
   return (
-    <>
-
-    </>
-  )
+    <div className="app-layout">
+      <Sidebar />
+      <main className="main-content">
+        <Router />
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
