@@ -1,0 +1,36 @@
+@use '/src/styles/variables' as *;
+
+.sidebar-brand {
+    padding: 0.75em 1em;
+
+    &__pill {
+        display: inline-flex;
+        align-items: baseline;
+        padding: 0.4em 0.75em;
+        background-color: var(--bg-sidebar);
+        border-radius: $radius-sm;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        color: var(--text-primary);
+        user-select: none;
+        line-height: 1;
+    }
+
+    &__i {
+        position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__check {
+        position: absolute;
+        top: -0.15em;
+        left: 50%;
+        transform: translateX(-45%);
+        width: 0.55em;
+        height: 0.45em;
+        color: var(--accent);
+    }
+}
