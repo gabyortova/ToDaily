@@ -12,16 +12,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         document.documentElement.setAttribute('data-theme', theme);
     }, [theme, language])
 
-    function toggleTheme() {
-        setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
-    }
-
-    function toggleLanguage() {
-        setLanguage((prev) => (prev === 'en' ? 'bg' : 'en'));
-    }
-
     return (
-        <SettingsContext.Provider value={{ theme, language, toggleTheme, toggleLanguage }}>
+        <SettingsContext.Provider value={{ theme, language, setTheme, setLanguage }}>
             {children}
         </SettingsContext.Provider>
     );
