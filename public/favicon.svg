@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="9" fill="#FFE5EC" />
+  <text x="5" y="22.5" font-family="system-ui, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, sans-serif" font-size="14" font-weight="800" letter-spacing="-0.04em" fill="#08090A">TD</text>
+  <path d="M21.5 10.5L24 13L28.5 8" fill="none" stroke="#478978" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
