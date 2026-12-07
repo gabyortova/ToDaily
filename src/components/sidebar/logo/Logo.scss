@@ -1,12 +1,12 @@
 @use '/src/styles/variables' as *;
 
 .sidebar-brand {
-    padding: 0.75em 1em;
+    padding: 0.75em 0;
 
     &__pill {
         display: inline-flex;
         align-items: baseline;
-        padding: 0.4em 0.75em;
+        padding: 0.4em 1em;
         background-color: var(--bg-sidebar);
         border-radius: $radius-sm;
         font-size: 1.5rem;

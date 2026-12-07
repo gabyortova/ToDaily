@@ -7,7 +7,7 @@ type BaseToDoElement = {
     textColor?: string;
     listIds: string[];
     deleted: boolean;
-}
+};
 
 type ScheduleWithoutDate = BaseToDoElement & {
     date?: never;
@@ -22,6 +22,18 @@ type ScheduleWithDate = BaseToDoElement & {
 };
 
 export type ToDoElement = ScheduleWithoutDate | ScheduleWithDate;
+
+type ScheduleWithoutDateFields = Pick<ScheduleWithoutDate, "date" | "startTime" | "endTime">;
+type ScheduleWithDateFields = Pick<ScheduleWithDate, "date" | "startTime" | "endTime">;
+type ScheduleFields = ScheduleWithoutDateFields | ScheduleWithDateFields;
+
+type TaskBasePatch = Partial<Omit<BaseToDoElement, "id">>;
+type TaskBaseOptions = Partial<
+    Omit<BaseToDoElement, "id" | "name" | "description" | "deleted">
+>;
+
+export type AddTaskOptions = TaskBaseOptions & ScheduleFields;
+export type TaskPatch = TaskBasePatch & ScheduleFields;
 
 export type ToDoList = {
     id: string;
