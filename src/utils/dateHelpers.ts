@@ -39,3 +39,15 @@ export const getFirstDayOfMonthMondayFirst = (year: number, month: number): numb
     const day = new Date(year, month - 1, 1).getDay();
     return day === 0 ? 6 : day - 1;
 };
+
+export const toIsoDate = (urlDate?: string) => {
+    if (!urlDate) return undefined;
+
+    const parts = urlDate.split("-");
+
+    if (parts.length !== 3) return undefined;
+
+    const [day, month, year] = parts;
+
+    return `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+};
