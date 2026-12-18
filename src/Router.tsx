@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { getTodayDate } from './utils/dateHelpers';
-import TasksPage from './pages/TasksPage';
+import TasksPage from './pages/tasksPage/TasksPage';
 import MyDayPage from './pages/MyDayPage';
 import CalendarPage from './pages/CalendarPage';
 import ListPage from './pages/ListPage';

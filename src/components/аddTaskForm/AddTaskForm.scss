@@ -9,7 +9,7 @@
     padding: 16px;
     background-color: var(--bg-surface);
     border: 1px solid var(--border-color);
-    border-radius: $radius-md;
+    border-radius: $radius-card;
     box-shadow: 0 2px 8px rgba(8, 9, 10, 0.05);
 
     .main-row {
@@ -39,7 +39,7 @@
         color: var(--text-primary);
         background-color: var(--bg-surface);
         border: 1px solid var(--border-color);
-        border-radius: $radius-sm;
+        border-radius: $radius-input;
         font-size: 0.95rem;
 
         &:focus {
@@ -106,7 +106,7 @@
         align-items: center;
         gap: 6px;
         padding: 2px 6px;
-        border-radius: $radius-sm;
+        border-radius: $radius-input;
 
         &:hover {
             background-color: var(--bg-hover, rgba(8, 9, 10, 0.04));
@@ -167,7 +167,7 @@
             color: var(--text-primary);
             background-color: var(--bg-surface);
             border: 1px solid var(--border-color);
-            border-radius: $radius-sm;
+            border-radius: $radius-input;
             font-size: 0.875rem;
 
             &:focus {
